@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">在线教育平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a th:href="@{/}">在线教育平台</a>
+        </div>
+        <div class="nav-links">
+            <a th:href="@{/}">首页</a>
+            <a th:href="@{/courses}">课程管理</a>
+            <a th:href="@{/students}">学生管理</a>
+            <a th:href="@{/assignments}">作业管理</a>
+            <a th:href="@{/grades}">评分中心</a>
+            <a th:href="@{/grades/dashboard}">教师仪表盘</a>
+        </div>
+        <div class="nav-auth">
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-sm">退出</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <th:block th:replace="${content}"/>
+    </main>
+
+    <footer class="footer">
+        <p>在线教育平台 &copy; 2024</p>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

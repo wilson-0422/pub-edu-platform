@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建作业 - 在线教育平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a th:href="@{/}">在线教育平台</a></div>
+        <div class="nav-links">
+            <a th:href="@{/}">首页</a>
+            <a th:href="@{/courses}">课程管理</a>
+            <a th:href="@{/students}">学生管理</a>
+            <a th:href="@{/assignments}">作业管理</a>
+            <a th:href="@{/grades}">评分中心</a>
+            <a th:href="@{/grades/dashboard}">教师仪表盘</a>
+        </div>
+        <div class="nav-auth">
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-sm">退出</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>创建作业</h1>
+            <a th:href="@{/assignments}" class="btn">返回列表</a>
+        </div>
+
+        <form th:action="@{/assignments/create}" th:object="${assignment}" method="post" class="form">
+            <div class="form-group">
+                <label>作业名称</label>
+                <input type="text" th:field="*{title}" class="form-control" required>
+                <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label>作业描述</label>
+                <textarea th:field="*{description}" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label>所属课程</label>
+                <select name="courseId" class="form-control" required>
+                    <option value="">请选择课程</option>
+                    <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.title}">课程</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>满分</label>
+                <input type="number" th:field="*{maxScore}" class="form-control" min="1" value="100" required>
+            </div>
+            <div class="form-group">
+                <label>截止日期</label>
+                <input type="datetime-local" th:field="*{dueDate}" class="form-control" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">创建</button>
+                <a th:href="@{/assignments}" class="btn">取消</a>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <p>在线教育平台 &copy; 2024</p>
+    </footer>
+</body>
+</html>

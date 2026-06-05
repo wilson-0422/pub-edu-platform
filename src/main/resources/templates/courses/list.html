@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程列表 - 在线教育平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><a th:href="@{/}">在线教育平台</a></div>
+        <div class="nav-links">
+            <a th:href="@{/}">首页</a>
+            <a th:href="@{/courses}">课程管理</a>
+            <a th:href="@{/students}">学生管理</a>
+            <a th:href="@{/assignments}">作业管理</a>
+            <a th:href="@{/grades}">评分中心</a>
+            <a th:href="@{/grades/dashboard}">教师仪表盘</a>
+        </div>
+        <div class="nav-auth">
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-sm">退出</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>课程管理</h1>
+            <a th:href="@{/courses/create}" class="btn btn-primary">创建课程</a>
+        </div>
+
+        <div class="card-grid">
+            <div class="card" th:each="course : ${courses}">
+                <div class="card-header">
+                    <h3><a th:href="@{/courses/{id}(id=${course.id})}" th:text="${course.title}">课程名称</a></h3>
+                    <span class="badge" th:text="${course.category}">分类</span>
+                </div>
+                <div class="card-body">
+                    <p th:text="${course.description}">课程描述</p>
+                    <div class="card-meta">
+                        <span>教师: <strong th:text="${course.teacherName}">教师</strong></span>
+                        <span>容量: <strong th:text="${course.maxStudents}">0</strong>人</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${courses.isEmpty()}" class="empty-state">
+            <p>暂无课程，点击上方按钮创建新课程</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>在线教育平台 &copy; 2024</p>
+    </footer>
+</body>
+</html>

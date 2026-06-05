@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生列表 - 在线教育平台</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><a th:href="@{/}">在线教育平台</a></div>
+      <div class="nav-links">
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/courses}">课程管理</a>
+        <a th:href="@{/students}">学生管理</a>
+        <a th:href="@{/assignments}">作业管理</a>
+        <a th:href="@{/grades}">评分中心</a>
+        <a th:href="@{/grades/dashboard}">教师仪表盘</a>
+      </div>
+      <div class="nav-auth">
+        <form th:action="@{/logout}" method="post" style="display: inline">
+          <button type="submit" class="btn btn-sm">退出</button>
+        </form>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>学生管理</h1>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>姓名</th>
+              <th>用户名</th>
+              <th>邮箱</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="student : ${students}">
+              <td th:text="${student.id}">1</td>
+              <td th:text="${student.name}">姓名</td>
+              <td th:text="${student.username}">用户名</td>
+              <td th:text="${student.email}">邮箱</td>
+              <td>
+                <a
+                  th:href="@{/students/{id}(id=${student.id})}"
+                  class="btn btn-sm"
+                  >查看详情</a
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>在线教育平台 &copy; 2024</p>
+    </footer>
+  </body>
+</html>

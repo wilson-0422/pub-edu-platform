@@ -1,0 +1,156 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${student.name} + ' - 学生详情'">学生详情</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><a th:href="@{/}">在线教育平台</a></div>
+      <div class="nav-links">
+        <a th:href="@{/}">首页</a>
+        <a th:href="@{/courses}">课程管理</a>
+        <a th:href="@{/students}">学生管理</a>
+        <a th:href="@{/assignments}">作业管理</a>
+        <a th:href="@{/grades}">评分中心</a>
+        <a th:href="@{/grades/dashboard}">教师仪表盘</a>
+      </div>
+      <div class="nav-auth">
+        <form th:action="@{/logout}" method="post" style="display: inline">
+          <button type="submit" class="btn btn-sm">退出</button>
+        </form>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <h1 th:text="${student.name}">学生姓名</h1>
+        <a th:href="@{/students}" class="btn">返回列表</a>
+      </div>
+
+      <div class="detail-info">
+        <div class="info-item">
+          <label>用户名:</label>
+          <span th:text="${student.username}">用户名</span>
+        </div>
+        <div class="info-item">
+          <label>邮箱:</label>
+          <span th:text="${student.email}">邮箱</span>
+        </div>
+        <div class="info-item">
+          <label>平均成绩:</label>
+          <span
+            th:text="${avgScore > 0 ? #numbers.formatDecimal(avgScore, 1, 1) : '暂无'}"
+            >0</span
+          >
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>已选课程</h2>
+        <div class="table-responsive">
+          <table class="table" th:if="${!enrollments.isEmpty()}">
+            <thead>
+              <tr>
+                <th>课程名称</th>
+                <th>选课时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="e : ${enrollments}">
+                <td>
+                  <a
+                    th:href="@{/courses/{id}(id=${e.courseId})}"
+                    th:text="${e.courseTitle}"
+                    >课程</a
+                  >
+                </td>
+                <td
+                  th:text="${#temporals.format(e.enrolledAt, 'yyyy-MM-dd HH:mm')}"
+                >
+                  时间
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p th:if="${enrollments.isEmpty()}" class="text-muted">暂未选课</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>作业提交记录</h2>
+        <div class="table-responsive">
+          <table class="table" th:if="${!submissions.isEmpty()}">
+            <thead>
+              <tr>
+                <th>作业名称</th>
+                <th>提交内容</th>
+                <th>提交时间</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="s : ${submissions}">
+                <td th:text="${s.assignmentTitle}">作业</td>
+                <td th:text="${#strings.abbreviate(s.content, 50)}">内容</td>
+                <td
+                  th:text="${#temporals.format(s.submittedAt, 'yyyy-MM-dd HH:mm')}"
+                >
+                  时间
+                </td>
+                <td>
+                  <span th:if="${s.graded}" class="badge badge-success"
+                    >已评分</span
+                  >
+                  <span th:unless="${s.graded}" class="badge badge-warning"
+                    >待评分</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p th:if="${submissions.isEmpty()}" class="text-muted">
+            暂无提交记录
+          </p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>成绩记录</h2>
+        <div class="table-responsive">
+          <table class="table" th:if="${!grades.isEmpty()}">
+            <thead>
+              <tr>
+                <th>作业名称</th>
+                <th>得分</th>
+                <th>反馈</th>
+                <th>评分教师</th>
+                <th>评分时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="g : ${grades}">
+                <td th:text="${g.assignmentId}">作业ID</td>
+                <td><strong th:text="${g.score}">0</strong></td>
+                <td th:text="${g.feedback}">反馈</td>
+                <td th:text="${g.gradedByName}">教师</td>
+                <td
+                  th:text="${#temporals.format(g.gradedAt, 'yyyy-MM-dd HH:mm')}"
+                >
+                  时间
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p th:if="${grades.isEmpty()}" class="text-muted">暂无成绩记录</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>在线教育平台 &copy; 2024</p>
+    </footer>
+  </body>
+</html>
